@@ -132,13 +132,33 @@ class ParentInterestTest extends TestCase
         ])->assertForbidden();
     }
 
+    public function test_registration_cta_routes_guests_and_missing_profiles_and_submits_the_parent_form(): void
+    {
+        $activity = $this->activity();
+        $url = '/activities/'.$activity->id;
+        $this->get($url)->assertOk()->assertSee('Sign in to register your child')
+            ->assertSee(route('login', ['activity' => $activity->id]), false);
+        $parent = $this->user();
+        $this->actingAs($parent)->get($url)->assertSee('Add a child to register')->assertDontSee('data-trial-form', false);
+        $this->post('/parent/children', [
+            'first_name' => 'Demo', 'surname' => 'Child', 'age' => 8,
+        ])->assertRedirect();
+        $this->get($url)->assertOk()->assertSee('form="trial-registration-form"', false)
+            ->assertSee('id="trial-registration-form"', false)->assertSee('name="interest_terms"', false);
+        $child = \App\Models\Child::where('parent_id', $parent->id)->firstOrFail();
+        $this->post($url.'/interest', [
+            'child_id' => $child->id, 'expected_activity_version' => $activity->version, 'interest_terms' => 1,
+        ])->assertRedirect('/parent');
+        $this->assertDatabaseHas('interests', ['parent_id' => $parent->id, 'child_id' => $child->id]);
+    }
+
     public function test_home_lists_activities_and_parent_can_register_with_first_name_and_surname(): void
     {
         $activity = $this->activity();
         $this->get('/')->assertOk()->assertSee('Junior Music')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $parent = $this->user();
         $url = '/activities/'.$activity->id;
-        $this->actingAs($parent)->get($url)->assertSee('child_id')->assertSee('Add a child to your account');
+        $this->actingAs($parent)->get($url)->assertSee('Add a child to register');
         $this->post($url.'/interest', [
             'child_first_name' => 'Demo', 'child_surname' => 'Child', 'child_age' => 8,
             'expected_activity_version' => $activity->version, 'interest_terms' => 1,

@@ -3,6 +3,7 @@ const session = form?.querySelector('#trial_session');
 const child = form?.querySelector('#child_id');
 const registrationStatus = form?.querySelector('[data-child-registration-status]');
 const cta = document.querySelector('[data-registration-cta]');
+const primary = cta?.querySelector('[data-primary-registration]');
 
 if (form) {
     const actions = form.querySelectorAll('button[data-intent]');
@@ -15,16 +16,23 @@ if (form) {
             registrationStatus.textContent = status === 'waitlisted' ? 'On waitlist — manage this entry in My List.' : 'Registered Interest — manage this entry in My List.';
         }
         if (cta) {
-            const link = cta.querySelector('a');
+            const link = primary || cta.querySelector('a');
             if (link) {
                 link.hidden = registered;
                 const label = cta.querySelector('[data-cta-status]');
                 if (label) label.hidden = !registered;
             }
         }
+        if (primary) {
+            const selectedIntent = intent || primary.dataset.intent;
+            primary.disabled = registered;
+            primary.name = selectedIntent === 'waitlist' ? 'waitlist' : '';
+            primary.value = selectedIntent === 'waitlist' ? '1' : '';
+            primary.textContent = selectedIntent === 'waitlist' ? 'Join the trial waitlist →' : 'Register interest for the trial →';
+        }
         for (const action of actions) {
             action.hidden = registered || (Boolean(intent) && action.dataset.intent !== intent);
-            action.disabled = (Boolean(session) && !intent) || action.hidden || !child?.value;
+            action.disabled = action.hidden;
         }
     };
     session?.addEventListener('change', sync);

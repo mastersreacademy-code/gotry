@@ -139,7 +139,13 @@
     @endif
     @if(($canRegister || $canWaitlist) && (auth()->guest() || auth()->user()->role === 'parent'))
         <div class="activity-final-action" data-registration-cta>
-            <a class="button" href="#trial">{{ $canRegister ? 'Register interest for the trial' : 'Join the trial waitlist' }} →</a>
+            @if(auth()->guest())
+                <a class="button" href="{{ route('login', ['activity' => $activityId]) }}">Sign in to register your child →</a>
+            @elseif($children->isEmpty())
+                <a class="button" href="{{ route('parent.children', ['activity' => $activityId]) }}">Add a child to register →</a>
+            @else
+                <button class="button" type="submit" form="trial-registration-form" data-primary-registration data-intent="{{ $canRegister ? 'register' : 'waitlist' }}" @if(!$canRegister) name="waitlist" value="1" @endif>{{ $canRegister ? 'Register interest for the trial' : 'Join the trial waitlist' }} →</button>
+            @endif
             <span class="registered-interest-label" data-cta-status hidden>Registered Interest</span>
             <p>Registering interest is free. No payment is collected on this page.</p>
         </div>
@@ -151,7 +157,11 @@
         @if(!$canRegister && !$canWaitlist)
             <p class="notice">{{ $sessions !== [] ? 'No trial sessions are accepting interest.' : $availability['reason'] }}</p>
         @elseif(auth()->user()?->role === 'parent')
-            <form method="post" data-trial-form action="{{ route('parent.interest', $activityId) }}">@csrf
+            @if($children->isEmpty())
+                <p class="notice">Add a child to your account first, then return here to register.</p>
+                <a class="button" href="{{ route('parent.children', ['activity' => $activityId]) }}">Add a child →</a>
+            @else
+            <form id="trial-registration-form" method="post" data-trial-form action="{{ route('parent.interest', $activityId) }}">@csrf
                 <input type="hidden" name="return_to_trial" value="1">
                 <input type="hidden" name="expected_activity_version" value="{{ $activityVersion }}">
                 @if($sessions !== [])
@@ -173,6 +183,7 @@
                     @endforeach
                 </select>
                 <p><a href="{{ route('parent.children', ['activity' => $activityId]) }}">Add a child to your account</a></p>
+                <p class="text-small">Choose your child and trial session, then tick the agreement below to register.</p>
                 <label class="check-row"><input type="checkbox" name="interest_terms" value="1" required> I have reviewed the activity details. I understand this is free interest registration, not a confirmed booking or payment.</label>
                 @if($canRegister)
                     <button type="submit" data-intent="register">Register interest →</button>
@@ -181,6 +192,7 @@
                     <button type="submit" data-intent="waitlist" name="waitlist" value="1">Join waitlist →</button>
                 @endif
             </form>
+            @endif
         @elseif(auth()->guest())<a class="button" href="{{ route('login', ['activity' => $activityId]) }}">Sign in as a parent to continue</a>
         @else<p>Parent accounts can register a child's interest. Your account is {{ auth()->user()->role }}.</p>@endif
     </section>
