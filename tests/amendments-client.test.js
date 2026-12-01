@@ -26,7 +26,7 @@ test('selected child registration blocks duplicates while leaving sibling signup
         querySelector(selector) {return ({'#child_id': child, '[data-child-registration-status]': status})[selector];},
         querySelectorAll() {return [button];},
     };
-    const cta = {querySelector(selector) {return selector === 'a' ? link : label;}};
+    const cta = {querySelector(selector) {return selector === '[data-primary-registration]' ? null : selector === 'a' ? link : label;}};
     vm.runInNewContext(readFileSync(new URL('../public/js/trial-selection.mjs', import.meta.url), 'utf8'), {
         document: {querySelector(selector) {return selector === '[data-trial-form]' ? form : selector === '[data-registration-cta]' ? cta : null;}},
         window: {addEventListener() {}},
@@ -67,4 +67,37 @@ test('All shows populated sections and Waitlist isolates its entries', () => {
     tabs[2].click();
     assert.equal(panels[0].hidden, true);
     assert.equal(panels[1].hidden, false);
+});
+
+test('primary registration uses native validation and follows session waitlist intent', () => {
+    const handlers = {};
+    const primary = {dataset: {intent: 'register'}};
+    const register = {dataset: {intent: 'register'}};
+    const waitlist = {dataset: {intent: 'waitlist'}};
+    const child = {value: '', selectedOptions: [{dataset: {}}], addEventListener() {}};
+    const option = {dataset: {}};
+    const session = {selectedOptions: [option], addEventListener(name, fn) {handlers[name] = fn;}};
+    const form = {
+        querySelector(selector) {return ({'#trial_session': session, '#child_id': child})[selector];},
+        querySelectorAll() {return [register, waitlist];},
+    };
+    const cta = {querySelector(selector) {return selector === '[data-primary-registration]' ? primary : null;}};
+    vm.runInNewContext(readFileSync(new URL('../public/js/trial-selection.mjs', import.meta.url), 'utf8'), {
+        document: {querySelector(selector) {return selector === '[data-trial-form]' ? form : selector === '[data-registration-cta]' ? cta : null;}},
+        window: {addEventListener() {}},
+    });
+    // Leave required-field handling to the browser instead of silently disabling submission.
+    assert.equal(primary.disabled, false);
+    assert.equal(register.disabled, false);
+    option.dataset.intent = 'waitlist';
+    handlers.change();
+    assert.equal(primary.name, 'waitlist');
+    assert.equal(primary.value, '1');
+    assert.equal(register.hidden, true);
+    assert.equal(waitlist.disabled, false);
+    option.dataset.intent = 'register';
+    handlers.change();
+    assert.equal(primary.name, '');
+    assert.equal(waitlist.hidden, true);
+    assert.equal(register.disabled, false);
 });
