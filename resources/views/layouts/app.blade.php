@@ -10,8 +10,9 @@
     <link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=2' }}">
     <link rel="stylesheet" href="{{ asset('css/navigation-preview.css').'?v=1' }}">
     @if(View::hasSection('auth-layout'))
-        <link rel="stylesheet" href="{{ asset('css/auth-preview.css').'?v=1' }}">
+        <link rel="stylesheet" href="{{ asset('css/auth-preview.css').'?v=2' }}">
     @endif
+    <link rel="stylesheet" href="{{ asset('css/password-visibility.css') }}">
 </head>
 <body class="design-preview{{ View::hasSection('auth-layout') ? ' auth-preview' : '' }}">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -20,5 +21,6 @@
 @endunless
 <main id="main-content" tabindex="-1">@yield('content')</main>
 <footer>GoTry · Development preview · No live bookings or payments</footer>
+<script type="module" src="{{ asset('js/password-visibility.mjs') }}"></script>
 </body>
 </html>

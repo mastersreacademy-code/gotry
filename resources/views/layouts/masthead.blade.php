@@ -1,8 +1,11 @@
 <header class="gotry-masthead">
+    @if(View::hasSection('auth-layout'))<div class="auth-brand-lockup">@endif
     <a class="gotry-masthead-logo" href="{{ route('home') }}" aria-label="GoTry home">
         <img src="{{ asset('images/gotry-activity-logo.webp') }}" alt="GoTry" width="146" height="97">
     </a>
     @if(View::hasSection('auth-layout'))
+        <div class="auth-brand-caption"><strong>Try before you enrol</strong><span>A little trial. A big discovery.</span></div>
+        </div>
         <a class="auth-back-link" href="{{ route('activities.index') }}"><span aria-hidden="true">←</span> Back to activities</a>
     @else
     <nav class="preview-primary-nav" aria-label="Explore GoTry">
