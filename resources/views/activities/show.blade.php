@@ -112,27 +112,32 @@
         @endif
     </section>
     </div>
-    <section class="trial-deadline-card">
-        <div>
-            <h2>{{ $details['trial_type'] === 'group' ? 'Minimum numbers deadline' : 'Enquiry deadline' }}</h2>
-            @if($details['trial_type'] === 'group')
-                <p>At least {{ $details['trial_min'] }} participants are needed for each trial session to proceed.</p>
-            @endif
-        </div>
-        <div class="trial-deadline-date"><span>Register interest by</span>
-            <time datetime="{{ $details['deadline'] }}">{{ \Illuminate\Support\Carbon::parse($details['deadline'])->format('D, j M Y') }}</time>
+    <section class="trial-deadline-card" aria-labelledby="trial-deadline-title">
+        <div class="trial-deadline-heading">
+            <span class="trial-deadline-icon" aria-hidden="true">@include('layouts.navigation-icon', ['icon' => 'history'])</span>
+            <div><h2 id="trial-deadline-title">Registration closes</h2>
+                <time datetime="{{ $details['deadline'] }}">{{ \Illuminate\Support\Carbon::parse($details['deadline'])->format('D, j M Y') }} <span>· Sydney time</span></time>
+            </div>
         </div>
         @if($canRegister || $canWaitlist)
             <div class="activity-countdown" data-trial-deadline="{{ \Carbon\CarbonImmutable::parse($details['deadline'], 'Australia/Sydney')->addDay()->startOfDay()->toIso8601String() }}" role="group" aria-label="Time left until the interest deadline" hidden>
-                <span><strong data-days></strong>Days</span>
-                <span><strong data-hours></strong>Hours</span>
-                <span><strong data-minutes></strong>Mins</span>
+                <p class="trial-countdown-label">Time left to register</p>
+                <div class="trial-countdown-units">
+                    <span><strong data-days></strong><span>Days</span></span>
+                    <span><strong data-hours></strong><span>Hours</span></span>
+                    <span><strong data-minutes></strong><span>Minutes</span></span>
+                </div>
             </div>
+        @endif
+        @if($details['trial_type'] === 'group')
+            <p class="trial-deadline-note"><span aria-hidden="true"></span>At least {{ $details['trial_min'] }} participants per session are needed for the trial to go ahead.</p>
+        @else
+            <p class="trial-deadline-note">Send your enquiry before the deadline to arrange your individual trial.</p>
         @endif
     </section>
     @if($canRegister || $canWaitlist)
-        <section class="trial-journey">
-            <h2>How it works</h2>
+        <section class="trial-journey" aria-labelledby="trial-journey-title">
+            <div class="trial-journey-heading"><h2 id="trial-journey-title">Your trial journey</h2><span>Three simple steps</span></div>
             <ol class="trial-journey-steps">
                 <li><span class="trial-step-number" aria-hidden="true">01</span><div><h3>{{ $canRegister ? 'Register interest' : 'Join the waitlist' }}</h3><p>Select your child and submit for free.</p></div></li>
                 <li><span class="trial-step-number" aria-hidden="true">02</span><div><h3>{{ $details['trial_type'] === 'individual' ? 'Arrange a time' : 'Watch for updates' }}</h3><p>{{ $details['trial_type'] === 'individual' ? 'Find a trial time with the provider.' : 'Follow confirmation and payment updates in My List.' }}</p></div></li>

@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="{{ asset('css/staff-preview.css').'?v=1' }}">
     @endif
     @if(request()->routeIs('activities.show'))
-        <link rel="stylesheet" href="{{ asset('css/trial-summary.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/trial-summary.css').'?v=2' }}">
     @endif
 </head>
 <body class="design-preview{{ View::hasSection('auth-layout') ? ' auth-preview' : '' }}">
