@@ -5,17 +5,35 @@
 @endpush
 @section('content')
 <div class="parent-ui parent-dashboard">
+<div class="portal-workspace">
+<nav class="portal-navigation" aria-label="My List sections">
+    <a href="#all-registrations">@include('layouts.navigation-icon', ['icon' => 'list'])<span>All registrations</span></a>
+    <a href="#registered-interest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Registered Interest</span></a>
+    <a href="#ready-for-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span>Ready for Payment</span></a>
+    <a href="#confirmed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Confirmed</span></a>
+    <a href="#waitlist">@include('layouts.navigation-icon', ['icon' => 'user'])<span>Waitlist</span></a>
+    <a href="#past-registrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6M3 3v6h6M12 7v5l3 2"/></svg><span>Past registrations</span></a>
+</nav>
+<div class="portal-list-content">
 <section class="parent-banner portal-banner">
     <div>
-        <p class="redesign-kicker">Their next adventure starts here</p><h1>Your family’s activities</h1>
-        <p>Your children’s next experiences, all in one place.</p>
+        <h1>My List</h1>
+
     </div>
     <div class="portal-actions">
-        <a class="button secondary" href="{{ route('parent.children') }}">Add child / My children</a>
+        <a class="button secondary" href="{{ route('parent.children') }}">＋ Add child</a>
     </div>
 </section>
 @if($upcoming)
 <section class="portal-upcoming" aria-labelledby="upcoming-heading">
+    @php($upcomingPhoto = match (true) {
+        $upcoming['interest']->activity->category === 'Music' => 'music-trial.webp',
+        $upcoming['interest']->activity->category === 'Arts & Crafts' => 'art-trial.webp',
+        (bool) preg_match('/\bswim(?:ming)?\b/i', $upcoming['interest']->activity->title) => 'swimming-trial.webp',
+        (bool) preg_match('/\b(?:soccer|football)\b/i', $upcoming['interest']->activity->title) => 'soccer-trial.webp',
+        default => null,
+    })
+    @if($upcomingPhoto)<img class="preview-upcoming-photo" src="{{ asset('images/'.$upcomingPhoto) }}" width="130" height="85" alt="">@endif
     <div class="portal-upcoming-date" aria-hidden="true">
         <strong>{{ $upcoming['startsAt']->format('d') }}</strong>
         <span>{{ $upcoming['startsAt']->format('M') }}</span>
@@ -54,7 +72,7 @@
     @if($activityFilter)
         <input type="hidden" name="activity" value="{{ $activityFilter }}">
     @endif
-    <label for="filter-child">Show registrations for</label>
+    <label for="filter-child">Child</label>
     <select id="filter-child" name="child">
         <option value="">All children</option>
         @foreach($children as $child)
@@ -63,16 +81,7 @@
     </select>
     <button class="secondary" type="submit">Apply</button>
 </form>
-<div class="portal-workspace">
-<nav class="portal-navigation" aria-label="My List sections">
-    <a href="#all-registrations"><span>All registrations</span></a>
-    <a href="#registered-interest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Registered Interest</span></a>
-    <a href="#ready-for-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span>Ready for Payment</span></a>
-    <a href="#confirmed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Confirmed</span></a>
-    <a href="#waitlist"><span>Waitlist</span></a>
-    <a href="#past-registrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6M3 3v6h6M12 7v5l3 2"/></svg><span>Past registrations</span></a>
-</nav>
-<div class="portal-list-content">
+
 
 @if($activityFilter)
     <p><a href="{{ route('parent.dashboard') }}">← All registrations</a></p>

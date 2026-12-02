@@ -101,3 +101,38 @@ test('primary registration uses native validation and follows session waitlist i
     assert.equal(waitlist.hidden, true);
     assert.equal(register.disabled, false);
 });
+
+test('sidebar registration works without a duplicate external CTA', () => {
+    const handlers = {};
+    const register = {dataset: {intent: 'register'}};
+    const waitlist = {dataset: {intent: 'waitlist'}};
+    const childOption = {dataset: {}};
+    const sessionOption = {dataset: {intent: 'register'}};
+    const notice = {};
+    const child = {selectedOptions: [childOption], addEventListener(name, fn) {handlers.child = fn;}};
+    const session = {selectedOptions: [sessionOption], addEventListener(name, fn) {handlers.session = fn;}};
+    const form = {
+        querySelector(selector) {return ({'#trial_session': session, '#child_id': child, '[data-child-registration-status]': notice})[selector];},
+        querySelectorAll() {return [register, waitlist];},
+    };
+    vm.runInNewContext(readFileSync(new URL('../public/js/trial-selection.mjs', import.meta.url), 'utf8'), {
+        document: {querySelector(selector) {return selector === '[data-trial-form]' ? form : null;}},
+        window: {addEventListener(name, fn) {handlers[name] = fn;}},
+    });
+    assert.equal(register.disabled, false);
+    assert.equal(waitlist.hidden, true);
+    sessionOption.dataset.intent = 'waitlist';
+    handlers.session();
+    assert.equal(register.hidden, true);
+    assert.equal(waitlist.disabled, false);
+    childOption.dataset.registrationStatus = 'interested';
+    handlers.child();
+    assert.equal(register.disabled, true);
+    assert.equal(waitlist.disabled, true);
+    assert.equal(notice.hidden, false);
+    delete childOption.dataset.registrationStatus;
+    sessionOption.dataset.intent = 'register';
+    handlers.pageshow();
+    assert.equal(register.disabled, false);
+    assert.equal(notice.hidden, true);
+});
