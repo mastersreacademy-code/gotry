@@ -9,8 +9,11 @@
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=2' }}">
     <link rel="stylesheet" href="{{ asset('css/navigation-preview.css').'?v=1' }}">
+    @if(View::hasSection('auth-layout'))
+        <link rel="stylesheet" href="{{ asset('css/auth-preview.css').'?v=1' }}">
+    @endif
 </head>
-<body class="design-preview">
+<body class="design-preview{{ View::hasSection('auth-layout') ? ' auth-preview' : '' }}">
 <a class="skip-link" href="#main-content">Skip to content</a>
 @unless (View::hasSection('activity-masthead-navigation'))
 @include('layouts.masthead')

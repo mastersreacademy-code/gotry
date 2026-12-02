@@ -1,0 +1,32 @@
+.design-preview .gotry-masthead .gotry-masthead-logo img{display:block;width:90px;height:60px;object-fit:contain}
+.design-preview.auth-preview{background:radial-gradient(ellipse at 15% 35%,#fff0e4,transparent 60%),#fcf8f2}
+.design-preview.auth-preview>.gotry-masthead{min-height:90px;margin-bottom:0;justify-content:space-between;border:0}
+.design-preview .gotry-masthead .auth-back-link{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.5rem 0;color:#71636a;text-decoration:none;font-size:.8rem;font-weight:550}
+.design-preview .gotry-masthead .auth-back-link:hover{color:#c62465}
+.design-preview.auth-preview>main{max-width:960px;margin:2rem auto 3rem;min-height:65vh}
+.auth-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center}
+.auth-story{padding:1rem 0;min-width:0}
+.design-preview .auth-eyebrow{color:#ba3564;font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;line-height:1.5;margin:0 0 .9rem}
+.design-preview .auth-story h2{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.08;font-weight:800;letter-spacing:-.045em;margin:0 0 1rem;color:#11213e}
+.design-preview .auth-story>p:not(.auth-eyebrow){font-size:.92rem;line-height:1.7;max-width:35ch;color:#6d6470;margin:0}
+.auth-photo-strip{display:flex;gap:.6rem;align-items:center;margin:2rem 0 1.4rem;padding:.5rem .4rem}
+.auth-photo-strip img{width:calc((100% - 1.2rem)/3);height:145px;object-fit:cover;border:4px solid #fff;border-radius:15px;box-shadow:0 5px 14px #49302415}
+.auth-photo-strip img:first-child{transform:rotate(-7deg);object-position:50% 35%}
+.auth-photo-strip img:nth-child(2){transform:translateY(-.55rem);object-position:50% 45%}
+.auth-photo-strip img:last-child{transform:rotate(7deg);object-position:65% center}
+.auth-story-note{display:flex;gap:.6rem;align-items:center;font-size:.75rem;line-height:1.6;color:#8c6854}
+.auth-story-note svg{width:20px;height:20px;color:#d3a347;flex-shrink:0}
+.design-preview.auth-preview .account{width:100%;max-width:none;margin:0;padding:2.2rem;background:#fffdfb;border:1px solid #e9dfd8;border-radius:22px;box-shadow:0 14px 42px #412d1e08}
+.design-preview.auth-preview .account h1{font-size:1.85rem;line-height:1.15;letter-spacing:-.04em;margin:0 0 .65rem}
+.design-preview.auth-preview .account>p:not(.auth-eyebrow){font-size:.82rem;line-height:1.6;margin:0 0 1.2rem;color:#726871}
+.design-preview.auth-preview .account form label{font-size:.75rem;font-weight:650;margin:1rem 0 .4rem;color:#28334b}
+.design-preview.auth-preview .account :is(input,select){font-size:.88rem;min-height:45px;padding:.65rem .8rem;background:#fff;border:1px solid #dfd9d6;border-radius:10px}
+.design-preview.auth-preview .account :is(input,select):focus-visible{outline:2px solid #d6648e;outline-offset:2px}
+.design-preview.auth-preview .account small{font-size:.68rem;color:#887b82;margin:.4rem 0 0}
+.design-preview.auth-preview .account button{width:100%;min-height:45px;border-radius:10px;background:#df0757;font-size:.85rem;margin-top:1.35rem}
+.design-preview.auth-preview .account>p:last-child{text-align:center;margin:1.2rem 0 0;font-size:.75rem}
+.design-preview.auth-preview .account a{color:#c4215c;font-weight:650;text-underline-offset:3px}
+.design-preview.auth-preview .account .auth-context{padding:.65rem .8rem;border-radius:9px;background:#f3f5ed;color:#52613d;font-size:.72rem}
+.design-preview.auth-preview footer{background:transparent;border:0;font-size:.7rem;color:#98878b}
+@media(max-width:800px){.auth-shell{gap:2rem}.design-preview.auth-preview .account{padding:1.6rem}.auth-photo-strip img{height:120px}}
+@media(max-width:650px){.design-preview.auth-preview>.gotry-masthead{flex-wrap:nowrap;min-height:75px}.design-preview .gotry-masthead .gotry-masthead-logo img{width:76px;height:51px}.design-preview .gotry-masthead .auth-back-link{font-size:.72rem}.design-preview.auth-preview>main{width:calc(100% - 1.5rem);margin:1rem auto 2rem}.auth-shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:450px;margin:auto}.auth-story{display:none}.design-preview.auth-preview .account{padding:1.6rem 1.4rem;border-radius:18px}.design-preview.auth-preview .account h1{font-size:1.7rem}}

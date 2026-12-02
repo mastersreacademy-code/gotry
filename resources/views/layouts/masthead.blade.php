@@ -1,7 +1,10 @@
 <header class="gotry-masthead">
     <a class="gotry-masthead-logo" href="{{ route('home') }}" aria-label="GoTry home">
-        <span class="preview-wordmark" aria-hidden="true">Go<span>Try</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.8 1.2 6.9-6.2-3.3L5.8 21 7 14.1 2 9.3l6.9-1z"/></svg></span>
+        <img src="{{ asset('images/gotry-activity-logo.webp') }}" alt="GoTry" width="146" height="97">
     </a>
+    @if(View::hasSection('auth-layout'))
+        <a class="auth-back-link" href="{{ route('activities.index') }}"><span aria-hidden="true">←</span> Back to activities</a>
+    @else
     <nav class="preview-primary-nav" aria-label="Explore GoTry">
         <a href="{{ route('activities.index') }}" @if(request()->routeIs('home', 'activities.*')) aria-current="page" @endif>Find activities</a>
         @if(auth()->guest() || auth()->user()->role === 'parent')
@@ -20,4 +23,5 @@
             @include('layouts.preview-account')
         </details>
     </div>
+    @endif
 </header>
