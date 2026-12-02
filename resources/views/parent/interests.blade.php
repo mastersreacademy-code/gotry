@@ -26,13 +26,15 @@
 </section>
 @if($upcoming)
 <section class="portal-upcoming" aria-labelledby="upcoming-heading">
-    @php($upcomingPhoto = match (true) {
+    @php
+$upcomingPhoto = match (true) {
         $upcoming['interest']->activity->category === 'Music' => 'music-trial.webp',
         $upcoming['interest']->activity->category === 'Arts & Crafts' => 'art-trial.webp',
         (bool) preg_match('/\bswim(?:ming)?\b/i', $upcoming['interest']->activity->title) => 'swimming-trial.webp',
         (bool) preg_match('/\b(?:soccer|football)\b/i', $upcoming['interest']->activity->title) => 'soccer-trial.webp',
         default => null,
-    })
+    };
+@endphp
     @if($upcomingPhoto)<img class="preview-upcoming-photo" src="{{ asset('images/'.$upcomingPhoto) }}" width="130" height="85" alt="">@endif
     <div class="portal-upcoming-date" aria-hidden="true">
         <strong>{{ $upcoming['startsAt']->format('d') }}</strong>
@@ -121,13 +123,15 @@
         $canAccept = $liveOffer && $slot['accepting_offers'];
     @endphp
     <article @class(['parent-card', 'parent-card-offer' => $canAccept])>
-        @php($registrationPhoto = match (true) {
+        @php
+$registrationPhoto = match (true) {
             $activity->category === 'Music' => 'music-trial.webp',
             $activity->category === 'Arts & Crafts' => 'art-trial.webp',
             preg_match('/\bswim(?:ming)?\b/i', $activity->title) => 'swimming-trial.webp',
             preg_match('/\b(?:soccer|football)\b/i', $activity->title) => 'soccer-trial.webp',
             default => null,
-        })
+        };
+@endphp
         @if($registrationPhoto)<img class="redesign-registration-photo" src="{{ asset('images/'.$registrationPhoto) }}" alt="" width="160" height="120" loading="lazy">@endif
         <p class="portal-activity-category">{{ $activity->category }}</p>
         <span class="status {{ ($cancelled || ($interest->status === 'offered' && ! $canAccept)) ? 'parent-status-inactive' : 'parent-status-'.$interest->status }}">{{ $cancelled ? 'Trial cancelled' : match($interest->status) {
@@ -149,7 +153,9 @@
         @if($sessionStart)
             <p>{{ $sessionStart }} (Sydney) · {{ \App\Models\Activity::STATUSES[$sessionStatus] }}</p>
         @elseif(($activity->details['trial_type'] ?? '')==='group')<p>{{ $activity->details['trial_date'] }} · {{ $activity->details['trial_time'] }} (Sydney) · {{ $activity->statusLabel() }}</p>@else<p>{{ $activity->statusLabel() }}</p>@endif
-        @php($payment = $payments->get($interest->id))
+        @php
+$payment = $payments->get($interest->id);
+@endphp
         @if($interest->status !== 'withdrawn' && ! $cancelled)
             <ol class="portal-progress" aria-label="Registration progress">
                 <li class="is-complete">Interest registered</li>

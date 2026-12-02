@@ -20,5 +20,6 @@ php artisan migrate --force
 php artisan optimize:clear
 php artisan gotry:check-database
 php artisan config:cache
+php scripts/check-blade-views.php
 php artisan view:cache
 echo 'Preview update complete. Verify /health, signup, children and registration on gotry-preview.missho.com.au.'

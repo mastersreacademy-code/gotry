@@ -169,7 +169,9 @@
                 <select id="child_id" name="child_id" required>
                     <option value="">Select a child</option>
                     @foreach($children as $child)
-                        @php($entry = $mine->first(fn ($entry) => $entry->child_id === $child->id && $entry->status !== 'withdrawn'))
+                        @php
+$entry = $mine->first(fn ($entry) => $entry->child_id === $child->id && $entry->status !== 'withdrawn');
+@endphp
                         <option data-registration-status="{{ $entry?->status }}" value="{{ $child->id }}" @selected((string) old('child_id', request()->query('child', $children->count() === 1 ? $children->first()->id : null)) === (string) $child->id)>{{ $child->fullName() }} · Age {{ $child->age }}</option>
                     @endforeach
                 </select>
