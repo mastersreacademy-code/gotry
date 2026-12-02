@@ -1,0 +1,20 @@
+.design-preview .activity-page .trial-deadline-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 1.5rem;align-items:start;margin:1.5rem 0;padding:1.25rem;border:1px solid #eadbd1;border-radius:14px;background:#fff7ed;box-shadow:none}
+.design-preview .activity-page .trial-deadline-card h2{font-size:1rem;line-height:1.3;letter-spacing:-.02em;color:#68493f;margin:0 0 .45rem;font-weight:750}
+.design-preview .activity-page .trial-deadline-card p{font-size:.75rem;line-height:1.6;color:#8a7468;margin:0;max-width:43ch}
+.design-preview .activity-page .trial-deadline-date{text-align:right;min-width:0}
+.design-preview .activity-page .trial-deadline-date>span{display:block;font-size:.65rem;line-height:1.4;color:#9a776a;margin:0 0 .45rem}
+.design-preview .activity-page .trial-deadline-date time{display:block;font-size:1rem;font-weight:750;line-height:1.3;letter-spacing:-.02em;color:#7e3a50;white-space:nowrap}
+.design-preview .activity-page .trial-deadline-card .activity-countdown{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:.65rem;border-top:1px solid #eddfd3;margin:0;padding:.85rem 0 0}
+.design-preview .activity-page .trial-deadline-card .activity-countdown>span{display:flex;align-items:baseline;gap:.3rem;min-width:0;width:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#92776c;font-size:.67rem;line-height:1.4}
+.design-preview .activity-page .trial-deadline-card .activity-countdown>span+span::before{content:"·";margin-right:.35rem;color:#bca99d}
+.design-preview .activity-page .trial-deadline-card .activity-countdown strong{font-size:1rem;font-weight:750;color:#80505d;line-height:1.2;font-variant-numeric:tabular-nums}
+.design-preview .activity-page .trial-journey{margin:1.75rem 0 1rem;padding:0;background:transparent;border:0}
+.design-preview .activity-page .trial-journey>h2{font-size:1.15rem;line-height:1.3;margin:0 0 1.1rem;letter-spacing:-.025em}
+.design-preview .activity-page .trial-journey-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;padding:0;margin:0;list-style:none}
+.design-preview .activity-page .trial-journey-steps>li{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;min-width:0;padding:0;background:none;border:0;border-radius:0;color:#23314d}
+.design-preview .activity-page .trial-step-number{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border:1px solid #ead8df;border-radius:10px;background:#fff0f5;font-size:.7rem;font-weight:750;color:#bf2d61;font-variant-numeric:tabular-nums}
+.design-preview .activity-page .trial-journey-steps h3{font-size:.8rem;line-height:1.4;font-weight:750;letter-spacing:-.015em;margin:0 0 .35rem}
+.design-preview .activity-page .trial-journey-steps p{font-size:.72rem;line-height:1.65;color:#897781;margin:0}
+.design-preview .activity-page .activity-back{display:inline-flex;align-items:center;min-height:44px;font-size:.78rem;text-decoration:none;color:#a53c61;margin:1rem 0}
+.design-preview .activity-page .activity-back:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.design-preview .activity-page .trial-deadline-card{grid-template-columns:minmax(0,1fr);gap:.9rem;padding:1.1rem}.design-preview .activity-page .trial-deadline-date{text-align:left}.design-preview .activity-page .trial-deadline-date>span{margin-bottom:.2rem}.design-preview .activity-page .trial-journey-steps{grid-template-columns:minmax(0,1fr);gap:1rem}.design-preview .activity-page .trial-journey-steps>li{flex-direction:row;gap:.8rem;align-items:flex-start}.design-preview .activity-page .trial-journey-steps>li+li{padding-top:1rem;border-top:1px solid #eee3dc}}

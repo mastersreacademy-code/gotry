@@ -16,6 +16,9 @@
     @if(request()->routeIs('admin.*', 'provider.*'))
         <link rel="stylesheet" href="{{ asset('css/staff-preview.css').'?v=1' }}">
     @endif
+    @if(request()->routeIs('activities.show'))
+        <link rel="stylesheet" href="{{ asset('css/trial-summary.css') }}">
+    @endif
 </head>
 <body class="design-preview{{ View::hasSection('auth-layout') ? ' auth-preview' : '' }}">
 <a class="skip-link" href="#main-content">Skip to content</a>

@@ -112,14 +112,14 @@
         @endif
     </section>
     </div>
-    <section class="panel activity-deadline">
+    <section class="trial-deadline-card">
         <div>
             <h2>{{ $details['trial_type'] === 'group' ? 'Minimum numbers deadline' : 'Enquiry deadline' }}</h2>
             @if($details['trial_type'] === 'group')
                 <p>At least {{ $details['trial_min'] }} participants are needed for each trial session to proceed.</p>
             @endif
         </div>
-        <div><strong>Register interest by</strong><br>
+        <div class="trial-deadline-date"><span>Register interest by</span>
             <time datetime="{{ $details['deadline'] }}">{{ \Illuminate\Support\Carbon::parse($details['deadline'])->format('D, j M Y') }}</time>
         </div>
         @if($canRegister || $canWaitlist)
@@ -131,12 +131,12 @@
         @endif
     </section>
     @if($canRegister || $canWaitlist)
-        <section class="panel activity-how">
+        <section class="trial-journey">
             <h2>How it works</h2>
-            <ol class="activity-steps">
-                <li>{{ $canRegister ? 'Register interest for free.' : 'Join the waitlist for free.' }}</li>
-                <li>{{ $details['trial_type'] === 'individual' ? 'Arrange a trial time with the provider.' : 'Check your dashboard for updates' }}</li>
-                <li>Attend your trial once confirmed</li>
+            <ol class="trial-journey-steps">
+                <li><span class="trial-step-number" aria-hidden="true">01</span><div><h3>{{ $canRegister ? 'Register interest' : 'Join the waitlist' }}</h3><p>Select your child and submit for free.</p></div></li>
+                <li><span class="trial-step-number" aria-hidden="true">02</span><div><h3>{{ $details['trial_type'] === 'individual' ? 'Arrange a time' : 'Watch for updates' }}</h3><p>{{ $details['trial_type'] === 'individual' ? 'Find a trial time with the provider.' : 'Follow confirmation and payment updates in My List.' }}</p></div></li>
+                <li><span class="trial-step-number" aria-hidden="true">03</span><div><h3>Give it a go</h3><p>Attend your trial once confirmed.</p></div></li>
             </ol>
         </section>
     @endif
