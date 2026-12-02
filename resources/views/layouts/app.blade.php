@@ -13,13 +13,25 @@
         <link rel="stylesheet" href="{{ asset('css/auth-preview.css').'?v=2' }}">
     @endif
     <link rel="stylesheet" href="{{ asset('css/password-visibility.css') }}">
+    @if(request()->routeIs('admin.*', 'provider.*'))
+        <link rel="stylesheet" href="{{ asset('css/staff-preview.css').'?v=1' }}">
+    @endif
 </head>
 <body class="design-preview{{ View::hasSection('auth-layout') ? ' auth-preview' : '' }}">
 <a class="skip-link" href="#main-content">Skip to content</a>
 @unless (View::hasSection('activity-masthead-navigation'))
 @include('layouts.masthead')
 @endunless
-<main id="main-content" tabindex="-1">@yield('content')</main>
+<main id="main-content" tabindex="-1">
+@if(request()->routeIs('provider.*') && !request()->routeIs('provider.dashboard'))
+    <div class="provider-workspace staff-provider-detail">
+        @include('provider.sidebar')
+        <div class="provider-list-content">@yield('content')</div>
+    </div>
+@else
+    @yield('content')
+@endif
+</main>
 <footer>GoTry · Development preview · No live bookings or payments</footer>
 <script type="module" src="{{ asset('js/password-visibility.mjs') }}"></script>
 </body>

@@ -5,9 +5,12 @@
 @endpush
 @section('content')
 <div class="provider-ui provider-dashboard">
+<div class="provider-workspace">
+@include('provider.sidebar')
+<div class="provider-list-content">
     <section class="provider-banner">
         <div>
-            <h1>Your activities</h1>
+            <p class="staff-eyebrow">Provider workspace</p><h1>Your activities</h1>
             <p>Manage your listings, trial sessions and seat offers.</p>
         </div>
         <div class="provider-dashboard-actions">
@@ -23,13 +26,11 @@
         </div>
     @endif
 
-    <div class="provider-workspace">
-    <nav class="provider-sidebar" aria-label="Provider workspace">
-        <a href="{{ route('provider.dashboard') }}" aria-current="page">@include('layouts.navigation-icon', ['icon' => 'list'])<span>My listings</span></a>
-        <a href="{{ route('provider.create') }}">@include('layouts.navigation-icon', ['icon' => 'add'])<span>{{ $draftStep ? 'Continue draft' : 'New listing' }}</span></a>
-        <a href="{{ route('activities.index') }}">@include('layouts.navigation-icon', ['icon' => 'home'])<span>Explore activities</span></a>
-    </nav>
-    <div class="provider-list-content">
+
+    <div class="staff-provider-summary">
+        <div>@include('layouts.navigation-icon', ['icon' => 'list'])<span><strong>{{ $activities->total() }}</strong> submitted activities</span></div>
+        <div>@include('layouts.navigation-icon', ['icon' => 'add'])<span>{{ $draftStep ? 'Draft at step '.$draftStep.' of 6' : 'Ready for your next activity' }}</span></div>
+    </div>
     <div class="provider-list-heading">
         <h2>Your listings</h2>
         <span>{{ $activities->total() }} submitted</span>
@@ -37,6 +38,7 @@
     <div class="grid provider-list">
         @forelse($activities as $activity)
             <article class="provider-list-row">
+                @include('layouts.staff-activity-thumbnail')
                 <div class="provider-row-content">
                 <div class="provider-list-meta">
                     <span>{{ $activity->category }}</span>
