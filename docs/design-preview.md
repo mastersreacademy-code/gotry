@@ -12,7 +12,7 @@ Run through SSH
 
 ```bash
 cd ~/repositories
-git clone --branch design/gotry-v2-preview --single-branch git@github.com:mastersreacademy-code/gotry.git gotry-preview
+git clone --branch design/gotry-v2-preview --single-branch https://github.com/mastersreacademy-code/gotry.git gotry-preview
 cd ~/repositories/gotry-preview
 cp .env.preview.example .env
 nano .env
@@ -23,11 +23,10 @@ Fill `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` with the new database creden
 ```bash
 cd ~/repositories/gotry-preview
 bash deploy-preview.sh
-php artisan db:seed --class=PayPalSandboxDemoSeeder --force
-php artisan gotry:seed-demo-activities gotry-paypal-provider@example.test
+php artisan db:seed --class=DesignPreviewSeeder --force
 ```
 
-The seeder prints synthetic role credentials. Keep those privately. It prepares a payable trial for parent payment testing. The second command creates soccer, piano and art activities awaiting approval. Sign in with the seeded admin account and approve them to populate Home. Then sign in as the seeded parent to add children and register. Do not import live accounts or copy the existing site's `.env`.
+The seeder prints credentials for new synthetic Admin, Provider and Parent accounts. It adds Amelia Preview (8) and Oliver Preview (10), approves soccer, piano and art activities for Home, adds sample child registrations and prepares a payable sandbox trial. Existing passwords, withdrawals and payment decisions are retained when re-run. The seeder requires the staging environment and the exact preview URL. Do not import live accounts or copy the existing site's `.env`.
 
 For subsequent updates
 
