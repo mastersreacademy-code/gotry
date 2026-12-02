@@ -15,9 +15,9 @@
         <details class="gotry-menu">
             <summary aria-label="{{ auth()->check() ? 'Account menu' : 'Navigation menu' }}">
                 @include('layouts.navigation-icon', ['icon' => 'user'])
-                <span>{{ auth()->check() ? 'My account' : 'Sign in' }}</span><span class="account-chevron" aria-hidden="true">⌄</span>
+                <span>{{ auth()->check() ? 'My account' : 'Sign in' }}</span><span class="account-chevron" aria-hidden="true">@include('layouts.navigation-icon', ['icon' => 'chevron'])</span>
             </summary>
-            @include('layouts.navigation', ['showIcons' => true])
+            @include('layouts.preview-account')
         </details>
     </div>
 </header>

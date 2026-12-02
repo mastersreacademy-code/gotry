@@ -7,12 +7,16 @@
 <div class="parent-ui parent-dashboard">
 <div class="portal-workspace">
 <nav class="portal-navigation" aria-label="My List sections">
-    <a href="#all-registrations">@include('layouts.navigation-icon', ['icon' => 'list'])<span>All registrations</span></a>
-    <a href="#registered-interest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Registered Interest</span></a>
-    <a href="#ready-for-payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span>Ready for Payment</span></a>
-    <a href="#confirmed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Confirmed</span></a>
-    <a href="#waitlist">@include('layouts.navigation-icon', ['icon' => 'user'])<span>Waitlist</span></a>
-    <a href="#past-registrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6M3 3v6h6M12 7v5l3 2"/></svg><span>Past registrations</span></a>
+    @foreach([
+        ['all-registrations', 'calendar', 'All registrations'],
+        ['registered-interest', 'star', 'Registered interest'],
+        ['ready-for-payment', 'card', 'Ready for payment'],
+        ['confirmed', 'check', 'Confirmed'],
+        ['waitlist', 'users', 'Waitlist'],
+        ['past-registrations', 'history', 'Past registrations'],
+    ] as $section)
+        <a href="#{{ $section[0] }}">@include('layouts.navigation-icon', ['icon' => $section[1]])<span>{{ $section[2] }}</span></a>
+    @endforeach
 </nav>
 <div class="portal-list-content">
 <section class="parent-banner portal-banner">

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=2' }}">
+    <link rel="stylesheet" href="{{ asset('css/navigation-preview.css').'?v=1' }}">
 </head>
 <body class="design-preview">
 <a class="skip-link" href="#main-content">Skip to content</a>
