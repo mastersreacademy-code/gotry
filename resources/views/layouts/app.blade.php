@@ -7,9 +7,8 @@
     <title>@yield('title', 'GoTry — Try before you enrol')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/redesign.css') }}">
 </head>
-<body class="design-preview">
+<body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 @unless (View::hasSection('activity-masthead-navigation'))
 @include('layouts.masthead')

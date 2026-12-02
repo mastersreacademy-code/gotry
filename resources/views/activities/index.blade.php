@@ -5,20 +5,12 @@
 @endpush
 @section('content')
 <div class="discovery-ui discovery-directory">
-    <div class="discovery-heading redesign-home-hero">
-        <div class="redesign-home-copy"><p class="redesign-kicker">Little discoveries. Big possibilities.</p>
-        <h1>Find their next<br>favourite thing.</h1>
-        <p>Discover local activities your child will love. Register interest for free and try before you enrol.</p>
-        <a class="button" href="#find-activities">Explore activities <span aria-hidden="true">→</span></a></div>
-        <div class="redesign-home-photos" aria-hidden="true">
-            <img src="{{ asset('images/soccer-trial.webp') }}" alt="" width="600" height="700" fetchpriority="high">
-            <img src="{{ asset('images/music-trial.webp') }}" alt="" width="400" height="350">
-            <img src="{{ asset('images/art-trial.webp') }}" alt="" width="400" height="350">
-            <span>One little trial. A whole new passion.</span>
-        </div>
+    <div class="discovery-heading">
+        <h1>Explore trial activities</h1>
+        <p>Find their next favourite activity. Start with a free introductory trial.</p>
     </div>
     @if($errors->any())<p class="error" role="alert">{{ $errors->first() }}</p>@endif
-    <form id="find-activities" class="discovery-filters panel" method="get" action="{{ route('activities.index') }}">
+    <form class="discovery-filters panel" method="get" action="{{ route('activities.index') }}">
         <div>
             <label for="activity-search">Activity name</label>
             <input id="activity-search" type="search" name="q" value="{{ $filters['q'] ?? '' }}" maxlength="100" placeholder="Try piano, soccer or swimming">
@@ -49,7 +41,6 @@
                 $waiting = $slots->contains('can_waitlist', true);
                 $individual = ($activity->details['trial_type'] ?? null) === 'individual';
                 $photo = match (true) {
-                    $activity->category === 'Arts & Crafts' => 'art-trial.webp',
                     $activity->category === 'Music' => 'music-trial.webp',
                     $activity->category === 'Sports & Fitness' && preg_match('/\bswim(?:ming)?\b/i', $activity->title) => 'swimming-trial.webp',
                     $activity->category === 'Sports & Fitness' && preg_match('/\b(?:soccer|football)\b/i', $activity->title) => 'soccer-trial.webp',
