@@ -7,7 +7,7 @@
 <div class="parent-ui parent-dashboard">
 <section class="parent-banner portal-banner">
     <div>
-        <h1>My List</h1>
+        <p class="redesign-kicker">Their next adventure starts here</p><h1>Your family’s activities</h1>
         <p>Your children’s next experiences, all in one place.</p>
     </div>
     <div class="portal-actions">
@@ -112,6 +112,14 @@
         $canAccept = $liveOffer && $slot['accepting_offers'];
     @endphp
     <article @class(['parent-card', 'parent-card-offer' => $canAccept])>
+        @php($registrationPhoto = match (true) {
+            $activity->category === 'Music' => 'music-trial.webp',
+            $activity->category === 'Arts & Crafts' => 'art-trial.webp',
+            preg_match('/\bswim(?:ming)?\b/i', $activity->title) => 'swimming-trial.webp',
+            preg_match('/\b(?:soccer|football)\b/i', $activity->title) => 'soccer-trial.webp',
+            default => null,
+        })
+        @if($registrationPhoto)<img class="redesign-registration-photo" src="{{ asset('images/'.$registrationPhoto) }}" alt="" width="160" height="120" loading="lazy">@endif
         <p class="portal-activity-category">{{ $activity->category }}</p>
         <span class="status {{ ($cancelled || ($interest->status === 'offered' && ! $canAccept)) ? 'parent-status-inactive' : 'parent-status-'.$interest->status }}">{{ $cancelled ? 'Trial cancelled' : match($interest->status) {
             'interested' => 'Interest registered', 'waitlisted' => 'On waitlist',

@@ -11,6 +11,7 @@
         $canRegister = $sessions === [] ? $availability['open'] : collect($openSessions)->contains('open', true);
         $canWaitlist = collect($openSessions)->contains('can_waitlist', true);
         $defaultPhoto = match (true) {
+            $category === 'Arts & Crafts' => 'art-trial.webp',
             $category === 'Music' => 'music-trial.webp',
             $category === 'Sports & Fitness' && preg_match('/\bswim(?:ming)?\b/i', $title) => 'swimming-trial.webp',
             $category === 'Sports & Fitness' && preg_match('/\b(?:soccer|football)\b/i', $title) => 'soccer-trial.webp',
@@ -39,6 +40,7 @@
             <img src="{{ asset('images/'.$defaultPhoto) }}" alt="" fetchpriority="high">
         @endif
     </section>
+    <div class="redesign-activity-layout"><div class="redesign-activity-main">
     <section class="panel activity-overview">
     <h2>Programme overview</h2>
     <dl class="activity-facts">
@@ -137,19 +139,7 @@
             </ol>
         </section>
     @endif
-    @if(($canRegister || $canWaitlist) && (auth()->guest() || auth()->user()->role === 'parent'))
-        <div class="activity-final-action" data-registration-cta>
-            @if(auth()->guest())
-                <a class="button" href="{{ route('login', ['activity' => $activityId]) }}">Sign in to register your child →</a>
-            @elseif($children->isEmpty())
-                <a class="button" href="{{ route('parent.children', ['activity' => $activityId]) }}">Add a child to register →</a>
-            @else
-                <button class="button" type="submit" form="trial-registration-form" data-primary-registration data-intent="{{ $canRegister ? 'register' : 'waitlist' }}" @if(!$canRegister) name="waitlist" value="1" @endif>{{ $canRegister ? 'Register interest for the trial' : 'Join the trial waitlist' }} →</button>
-            @endif
-            <span class="registered-interest-label" data-cta-status hidden>Registered Interest</span>
-            <p>Registering interest is free. No payment is collected on this page.</p>
-        </div>
-    @endif
+    </div><aside class="redesign-registration" aria-label="Trial registration">
     <section class="panel discovery-trial activity-registration" id="trial">
         <h2>{{ $canRegister ? 'Register interest for the trial' : ($canWaitlist ? 'Join the trial waitlist' : 'Trial availability') }}</h2>
         @if($mine->isNotEmpty())<p>Your registrations: @foreach($mine as $interest){{ $interest->child_name }} ({{ $interest->status }})@unless($loop->last), @endunless @endforeach. <a href="{{ route('parent.dashboard') }}">Manage in My List</a>.</p>@endif
@@ -196,6 +186,20 @@
         @elseif(auth()->guest())<a class="button" href="{{ route('login', ['activity' => $activityId]) }}">Sign in as a parent to continue</a>
         @else<p>Parent accounts can register a child's interest. Your account is {{ auth()->user()->role }}.</p>@endif
     </section>
+    @if(($canRegister || $canWaitlist) && (auth()->guest() || auth()->user()->role === 'parent'))
+        <div class="activity-final-action" data-registration-cta>
+            @if(auth()->guest())
+                <a class="button" href="{{ route('login', ['activity' => $activityId]) }}">Sign in to register your child →</a>
+            @elseif($children->isEmpty())
+                <a class="button" href="{{ route('parent.children', ['activity' => $activityId]) }}">Add a child to register →</a>
+            @else
+                <button class="button" type="submit" form="trial-registration-form" data-primary-registration data-intent="{{ $canRegister ? 'register' : 'waitlist' }}" @if(!$canRegister) name="waitlist" value="1" @endif>{{ $canRegister ? 'Register interest for the trial' : 'Join the trial waitlist' }} →</button>
+            @endif
+            <span class="registered-interest-label" data-cta-status hidden>Registered Interest</span>
+            <p>Registering interest is free. No payment is collected on this page.</p>
+        </div>
+    @endif
+    </aside></div>
     <a class="activity-back" href="{{ route('activities.index') }}">← Explore activities</a>
 </div>
 <script type="module" src="{{ asset('js/trial-selection.mjs') }}"></script>
