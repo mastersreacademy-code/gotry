@@ -80,6 +80,7 @@
         @empty
             <article class="discovery-card discovery-empty"><h2>{{ !empty($filters['q']) || !empty($filters['category']) ? 'No activities match these filters.' : 'New activities are coming soon.' }}</h2>@if(!empty($filters['q']) || !empty($filters['category']))
                 <p>Try another activity name or choose a different category.</p>
+                <a class="button secondary empty-reset" href="{{ route('activities.index') }}">Clear filters <span aria-hidden="true">→</span></a>
                 @endif</article>
         @endforelse
     </div>

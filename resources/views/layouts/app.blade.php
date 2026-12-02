@@ -7,7 +7,7 @@
     <title>@yield('title', 'GoTry — Try before you enrol')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=2' }}">
+    <link rel="stylesheet" href="{{ asset('css/redesign.css').'?v=3' }}">
     <link rel="stylesheet" href="{{ asset('css/navigation-preview.css').'?v=1' }}">
     @if(View::hasSection('auth-layout'))
         <link rel="stylesheet" href="{{ asset('css/auth-preview.css').'?v=2' }}">

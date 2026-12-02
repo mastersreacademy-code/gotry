@@ -257,3 +257,10 @@
 .design-preview .portal-upcoming:has(.preview-upcoming-photo)>.portal-upcoming-date{display:none}
 .design-preview .portal-upcoming>div:not(.portal-upcoming-date){flex:1;min-width:min(100%,12rem)}
 @media(max-width:650px){.preview-upcoming-photo{width:72px;height:65px}}
+
+/* Empty results do not have the padded image-card body. */
+.design-preview .discovery-grid>.discovery-card.discovery-empty{grid-column:1/-1;min-width:0;padding:clamp(1.25rem,3vw,2rem);border:1px solid #e7dfd7;border-radius:16px;background:#fffdf9;box-shadow:none}
+.design-preview .discovery-grid>.discovery-card.discovery-empty:hover{transform:none;box-shadow:none}
+.design-preview .discovery-card.discovery-empty h2{font-size:clamp(1.1rem,2.5vw,1.35rem);line-height:1.3;margin:0 0 .65rem;letter-spacing:-.025em}
+.design-preview .discovery-card.discovery-empty p{max-width:55ch;font-size:.88rem;line-height:1.65;margin:0;color:#786c75}
+.design-preview .discovery-card.discovery-empty .empty-reset{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;min-height:40px;padding:.55rem .85rem;font-size:.78rem;border-radius:9px}
